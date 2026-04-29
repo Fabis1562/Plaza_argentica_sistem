@@ -18,6 +18,7 @@ import {
   Clock,
   MapPin
 } from 'lucide-react';
+import { useNavigate } from 'react-router';
 
 const patientData = {
   id: 'PAC-001',
@@ -42,6 +43,7 @@ const tabPermissions = {
 export default function PatientRecord() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('perfil');
+  const navigate = useNavigate();
 
   if (!user) return null;
 
@@ -92,11 +94,11 @@ export default function PatientRecord() {
               </div>
 
               <div className="flex gap-4 mt-4">
-                <Button>
+                <Button onClick={() => navigate('/appointments')}>
                   <Calendar className="w-4 h-4 mr-2" />
                   Nueva Cita
                 </Button>
-                <Button variant="outline">
+                <Button variant="outline" onClick={() => navigate('/communication')}>
                   <MessageCircle className="w-4 h-4 mr-2" />
                   Mensaje
                 </Button>
@@ -231,7 +233,7 @@ export default function PatientRecord() {
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Expediente Médico</CardTitle>
               {(user.role === 'medico' || user.role === 'admin') && (
-                <Button>
+                <Button onClick={() => navigate('/consultation/1')}>
                   <FileText className="w-4 h-4 mr-2" />
                   Nuevo Registro
                 </Button>
@@ -299,7 +301,7 @@ export default function PatientRecord() {
                       ))}
                     </div>
                     <div className="flex gap-2 mt-3">
-                      <Button size="sm" variant="outline">Ver Detalle</Button>
+                      <Button size="sm" variant="outline" onClick={() => navigate('/prescriptions')}>Ver Detalle</Button>
                       <Button size="sm" variant="outline">Descargar</Button>
                     </div>
                   </div>

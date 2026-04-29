@@ -77,47 +77,7 @@ export default function Security() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Cameras Grid */}
-        <div className="lg:col-span-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>Cámaras de Vigilancia</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {[
-                  { id: 1, location: 'Entrada Principal', status: 'active' },
-                  { id: 2, location: 'Lobby', status: 'active' },
-                  { id: 3, location: 'Estacionamiento', status: 'active' },
-                  { id: 4, location: 'Piso 1', status: 'active' },
-                  { id: 5, location: 'Piso 2', status: 'active' },
-                  { id: 6, location: 'Piso 3', status: 'active' },
-                  { id: 7, location: 'Salida Emergencia', status: 'active' },
-                  { id: 8, location: 'Área de Servicio', status: 'active' },
-                  { id: 9, location: 'Elevador', status: 'active' },
-                ].map((camera) => (
-                  <div
-                    key={camera.id}
-                    className="aspect-video bg-gray-900 rounded-lg relative overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-500"
-                  >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <Camera className="w-8 h-8 text-gray-600" />
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
-                      <p className="text-white text-xs font-medium">{camera.location}</p>
-                      <div className="flex items-center gap-1 mt-1">
-                        <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                        <span className="text-green-400 text-xs">En vivo</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
+      <div className="grid grid-cols-1 gap-6">
         {/* Real-time Access Log */}
         <Card>
           <CardHeader>

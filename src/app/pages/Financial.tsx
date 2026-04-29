@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { TrendingUp, TrendingDown, DollarSign, FileText, CreditCard, Download } from 'lucide-react';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { useNavigate } from 'react-router';
 
 const mockChartData = [
   { day: 'Lun', ingresos: 12000, egresos: 3000 },
@@ -22,6 +23,7 @@ export default function Financial() {
   const [viewType, setViewType] = useState('both');
   const [period, setPeriod] = useState('week');
   const [viewMode, setViewMode] = useState('summary');
+  const navigate = useNavigate();
 
   return (
     <div className="p-6 space-y-6">
@@ -316,7 +318,7 @@ export default function Financial() {
                       </TableCell>
                       <TableCell>{rental.due}</TableCell>
                       <TableCell>
-                        <Button size="sm" variant="ghost">Gestionar</Button>
+                        <Button size="sm" variant="ghost" onClick={() => navigate('/tenants')}>Gestionar</Button>
                       </TableCell>
                     </TableRow>
                   ))}

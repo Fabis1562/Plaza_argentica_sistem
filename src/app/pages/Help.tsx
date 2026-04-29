@@ -63,10 +63,10 @@ export default function Help() {
       {/* Context-based Suggestions */}
       <Card>
         <CardHeader>
-          <CardTitle>Sugerencias para {user?.role === 'paciente' ? 'Pacientes' : 
-                                        user?.role === 'medico' ? 'Médicos' :
-                                        user?.role === 'recepcionista' ? 'Recepcionistas' : 
-                                        'Administradores'}</CardTitle>
+          <CardTitle>Sugerencias para {user?.role === 'paciente' ? 'Pacientes' :
+            user?.role === 'medico' ? 'Médicos' :
+              user?.role === 'recepcionista' ? 'Recepcionistas' :
+                'Administradores'}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -92,80 +92,86 @@ export default function Help() {
 
       {/* Help Categories */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <Card className="hover:shadow-lg transition-shadow cursor-pointer">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                <Users className="w-6 h-6 text-blue-600" />
+        {(!user || user.role === 'paciente') && (
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Users className="w-6 h-6 text-blue-600" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg">Para Pacientes</CardTitle>
+                  <p className="text-sm text-gray-500">Guías de uso básico</p>
+                </div>
               </div>
-              <div>
-                <CardTitle className="text-lg">Para Pacientes</CardTitle>
-                <p className="text-sm text-gray-500">Guías de uso básico</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <p className="text-sm text-gray-700">• Cómo agendar citas</p>
+                <p className="text-sm text-gray-700">• Ver mi historial médico</p>
+                <p className="text-sm text-gray-700">• Gestionar pagos</p>
+                <p className="text-sm text-gray-700">• Descargar recetas</p>
               </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <p className="text-sm text-gray-700">• Cómo agendar citas</p>
-              <p className="text-sm text-gray-700">• Ver mi historial médico</p>
-              <p className="text-sm text-gray-700">• Gestionar pagos</p>
-              <p className="text-sm text-gray-700">• Descargar recetas</p>
-            </div>
-            <Button variant="outline" size="sm" className="w-full mt-4">
-              Ver todas las guías
-            </Button>
-          </CardContent>
-        </Card>
+              <Button variant="outline" size="sm" className="w-full mt-4">
+                Ver todas las guías
+              </Button>
+            </CardContent>
+          </Card>
+        )}
 
-        <Card className="hover:shadow-lg transition-shadow cursor-pointer">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                <Activity className="w-6 h-6 text-green-600" />
+        {(!user || user.role === 'medico') && (
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+                  <Activity className="w-6 h-6 text-green-600" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg">Para Médicos</CardTitle>
+                  <p className="text-sm text-gray-500">Documentación clínica</p>
+                </div>
               </div>
-              <div>
-                <CardTitle className="text-lg">Para Médicos</CardTitle>
-                <p className="text-sm text-gray-500">Documentación clínica</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <p className="text-sm text-gray-700">• Realizar consultas</p>
+                <p className="text-sm text-gray-700">• Prescribir medicamentos</p>
+                <p className="text-sm text-gray-700">• Gestionar expedientes</p>
+                <p className="text-sm text-gray-700">• Solicitar estudios</p>
               </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <p className="text-sm text-gray-700">• Realizar consultas</p>
-              <p className="text-sm text-gray-700">• Prescribir medicamentos</p>
-              <p className="text-sm text-gray-700">• Gestionar expedientes</p>
-              <p className="text-sm text-gray-700">• Solicitar estudios</p>
-            </div>
-            <Button variant="outline" size="sm" className="w-full mt-4">
-              Ver todas las guías
-            </Button>
-          </CardContent>
-        </Card>
+              <Button variant="outline" size="sm" className="w-full mt-4">
+                Ver todas las guías
+              </Button>
+            </CardContent>
+          </Card>
+        )}
 
-        <Card className="hover:shadow-lg transition-shadow cursor-pointer">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
-                <FileText className="w-6 h-6 text-purple-600" />
+        {(!user || user.role === 'admin' || user.role === 'recepcionista') && (
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-purple-600" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg">Para Administrativos</CardTitle>
+                  <p className="text-sm text-gray-500">Gestión y reportes</p>
+                </div>
               </div>
-              <div>
-                <CardTitle className="text-lg">Para Administrativos</CardTitle>
-                <p className="text-sm text-gray-500">Gestión y reportes</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <p className="text-sm text-gray-700">• Configurar el sistema</p>
+                <p className="text-sm text-gray-700">• Generar reportes</p>
+                <p className="text-sm text-gray-700">• Gestionar usuarios</p>
+                <p className="text-sm text-gray-700">• Administrar inquilinos</p>
               </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <p className="text-sm text-gray-700">• Configurar el sistema</p>
-              <p className="text-sm text-gray-700">• Generar reportes</p>
-              <p className="text-sm text-gray-700">• Gestionar usuarios</p>
-              <p className="text-sm text-gray-700">• Administrar inquilinos</p>
-            </div>
-            <Button variant="outline" size="sm" className="w-full mt-4">
-              Ver todas las guías
-            </Button>
-          </CardContent>
-        </Card>
+              <Button variant="outline" size="sm" className="w-full mt-4">
+                Ver todas las guías
+              </Button>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {/* Tutorials and FAQs */}
@@ -180,11 +186,13 @@ export default function Help() {
           <CardContent>
             <div className="space-y-3">
               {[
-                { title: 'Introducción a Plaza Argentina Salud', duration: '5:30' },
-                { title: 'Cómo usar el calendario de citas', duration: '8:15' },
-                { title: 'Generación de reportes financieros', duration: '6:45' },
-                { title: 'Gestión de expedientes médicos', duration: '10:20' },
-              ].map((video, idx) => (
+                { title: 'Introducción a Torre Argentica ', duration: '5:30', role: 'all' },
+                { title: 'Cómo agendar tu cita', duration: '8:15', role: 'paciente' },
+                { title: 'Uso del calendario de citas', duration: '8:15', role: 'medico' },
+                { title: 'Generación de reportes financieros', duration: '6:45', role: 'admin' },
+                { title: 'Gestión de pacientes', duration: '10:20', role: 'recepcionista' },
+                { title: 'Gestión de expedientes médicos', duration: '10:20', role: 'medico' },
+              ].filter(v => v.role === 'all' || !user || v.role === user.role).map((video, idx) => (
                 <div key={idx} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
                   <div className="w-16 h-12 bg-gray-300 rounded flex items-center justify-center">
                     <Video className="w-6 h-6 text-gray-600" />
@@ -209,17 +217,18 @@ export default function Help() {
           <CardContent>
             <div className="space-y-3">
               {[
-                '¿Cómo recupero mi contraseña?',
-                '¿Puedo cancelar una cita?',
-                '¿Cómo descargo mis recetas?',
-                '¿Dónde veo el historial de pagos?',
-                '¿Cómo agrego un nuevo paciente?',
-              ].map((faq, idx) => (
+                {q: '¿Cómo recupero mi contraseña?', role: 'all'},
+                {q: '¿Puedo cancelar una cita?', role: 'paciente'},
+                {q: '¿Cómo descargo mis recetas?', role: 'paciente'},
+                {q: '¿Dónde veo el historial de pagos?', role: 'admin'},
+                {q: '¿Cómo agrego un nuevo paciente al sistema?', role: 'recepcionista'},
+                {q: '¿Cómo prescribo un nuevo medicamento?', role: 'medico'},
+              ].filter(f => f.role === 'all' || !user || f.role === user.role).map((faq, idx) => (
                 <button
                   key={idx}
                   className="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
                 >
-                  <p className="text-sm font-medium text-gray-900">{faq}</p>
+                  <p className="text-sm font-medium text-gray-900">{faq.q}</p>
                 </button>
               ))}
             </div>
@@ -311,11 +320,11 @@ export default function Help() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Manual de Paciente', pages: 25, format: 'PDF' },
-              { title: 'Manual de Médico', pages: 58, format: 'PDF' },
-              { title: 'Manual de Recepcionista', pages: 42, format: 'PDF' },
-              { title: 'Manual de Administrador', pages: 95, format: 'PDF' },
-            ].map((manual, idx) => (
+              { title: 'Manual de Paciente', pages: 25, format: 'PDF', role: 'paciente' },
+              { title: 'Manual de Médico', pages: 58, format: 'PDF', role: 'medico' },
+              { title: 'Manual de Recepcionista', pages: 42, format: 'PDF', role: 'recepcionista' },
+              { title: 'Manual de Administrador', pages: 95, format: 'PDF', role: 'admin' },
+            ].filter(m => !user || m.role === user.role).map((manual, idx) => (
               <div key={idx} className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded bg-red-100 flex items-center justify-center">

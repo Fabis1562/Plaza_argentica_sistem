@@ -98,12 +98,12 @@ export default function Administration() {
                       <div key={idx} className="p-4 border border-gray-200 rounded-lg">
                         <p className="font-medium mb-3">{role}</p>
                         <div className="grid grid-cols-2 gap-2">
-                          {['Ver Citas', 'Crear Citas', 'Ver Expedientes', 'Editar Expedientes', 'Facturación', 'Reportes'].map((permission, pidx) => (
+                          {['Ver Citas', 'Crear Citas', 'Ver Expedientes Médicos', 'Recetario Electrónico', 'Facturación', 'Gestión de Locales'].map((permission, pidx) => (
                             <div key={pidx} className="flex items-center gap-2 text-sm">
                               <Switch
                                 checked={
                                   (role === 'Administrador') ||
-                                  (role === 'Médico' && !permission.includes('Facturación')) ||
+                                  (role === 'Médico' && (permission.includes('Expedientes') || permission.includes('Recetario') || permission.includes('Ver Citas') || permission.includes('Crear Citas'))) ||
                                   (role === 'Recepcionista' && (permission.includes('Citas') || permission.includes('Facturación'))) ||
                                   (role === 'Paciente' && permission.includes('Ver Citas'))
                                 }
@@ -173,20 +173,32 @@ export default function Administration() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="md:col-span-2">
                   <CardHeader>
-                    <CardTitle className="text-sm">Insumos</CardTitle>
+                    <CardTitle className="text-sm">Inmuebles y Locales Clínicos</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-2">
-                      {['Guantes de látex', 'Mascarillas N95', 'Alcohol en gel'].map((supply, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                          <span className="text-sm">{supply}</span>
-                          <Button size="sm" variant="ghost">Editar</Button>
+                      {[
+                        { name: 'Consultorio 102', features: '25 m² • Torre A', price: '$12,500 MXN', status: 'Disponible' },
+                        { name: 'Consultorio 305', features: '35 m² • Torre B', price: '$15,800 MXN', status: 'Disponible' },
+                        { name: 'Local PB-01 Farmacia', features: '80 m² • Planta Baja', price: '$45,000 MXN', status: 'Ocupado' }
+                      ].map((local, idx) => (
+                        <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+                          <div>
+                            <span className="font-semibold text-sm text-slate-800">{local.name}</span>
+                            <p className="text-xs text-slate-500">{local.features} • Renta: {local.price}</p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <Badge variant="outline" className={local.status === 'Disponible' ? 'bg-green-50 text-green-700' : 'bg-orange-50 text-orange-700'}>
+                              {local.status}
+                            </Badge>
+                            <Button size="sm" variant="ghost">Editar Tarifas</Button>
+                          </div>
                         </div>
                       ))}
                     </div>
-                    <Button variant="outline" size="sm" className="w-full mt-3">Agregar Insumo</Button>
+                    <Button variant="outline" size="sm" className="w-full mt-3">Registrar Nuevo Local</Button>
                   </CardContent>
                 </Card>
               </div>

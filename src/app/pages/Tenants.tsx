@@ -4,6 +4,7 @@ import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Building2, MapPin, Phone, Mail, DollarSign, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router';
 
 const premisesData = [
   { id: 101, floor: 1, tenant: 'Consultorio Dental Dr. Gómez', specialty: 'Odontología', rent: 12000, status: 'paid', phone: '555-0201' },
@@ -43,13 +44,14 @@ const getStatusLabel = (status: string) => {
 export default function Tenants() {
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [selectedPremise, setSelectedPremise] = useState<any>(null);
+  const navigate = useNavigate();
 
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Gestión de Inquilinos y Locales</h1>
-          <p className="text-gray-500 mt-1">Administración de la plaza médica</p>
+          <p className="text-gray-500 mt-1">Administración de la Torre médica</p>
         </div>
         <div className="flex gap-2">
           <Button
@@ -73,7 +75,7 @@ export default function Tenants() {
           <div className="lg:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle>Plano de la Plaza</CardTitle>
+                <CardTitle>Plano de la Torre</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-6">
@@ -174,7 +176,7 @@ export default function Tenants() {
                               <Mail className="w-4 h-4 mr-2" />
                               Enviar Mensaje
                             </Button>
-                            <Button className="w-full" variant="outline" size="sm">
+                            <Button className="w-full" variant="outline" size="sm" onClick={() => navigate('/financial')}>
                               <DollarSign className="w-4 h-4 mr-2" />
                               Registrar Pago
                             </Button>

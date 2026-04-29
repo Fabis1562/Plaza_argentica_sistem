@@ -4,10 +4,14 @@ import { Button } from '../components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { TrendingUp, TrendingDown, Download } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { useAuth } from '../contexts/AuthContext';
 
 const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
 
 export default function Reports() {
+  const { user } = useAuth();
+  const isMedico = user?.role === 'medico';
+
   const [reportType, setReportType] = useState('medical');
   const [period, setPeriod] = useState('month');
 
@@ -21,13 +25,21 @@ export default function Reports() {
     { day: 'Dom', value: 45 },
   ];
 
-  const incomeData = [
+  const incomeData = isMedico ? [
+    { month: 'Ene', income: 45000 },
+    { month: 'Feb', income: 52000 },
+    { month: 'Mar', income: 58000 },
+  ] : [
     { month: 'Ene', income: 2100000 },
     { month: 'Feb', income: 2300000 },
     { month: 'Mar', income: 2400000 },
   ];
 
-  const specialtyData = [
+  const specialtyData = isMedico ? [
+    { name: 'Consultas 1ra vez', value: 40 },
+    { name: 'Seguimientos', value: 35 },
+    { name: 'Procedimientos', value: 25 },
+  ] : [
     { name: 'Medicina General', value: 35 },
     { name: 'Cardiología', value: 20 },
     { name: 'Pediatría', value: 18 },
@@ -35,11 +47,27 @@ export default function Reports() {
     { name: 'Otros', value: 12 },
   ];
 
+  const quarterlyData = isMedico ? [
+    { quarter: 'Q1 2025', value: 130000 },
+    { quarter: 'Q2 2025', value: 145000 },
+    { quarter: 'Q3 2025', value: 152000 },
+    { quarter: 'Q4 2025', value: 168000 },
+  ] : [
+    { quarter: 'Q1 2025', value: 6200000 },
+    { quarter: 'Q2 2025', value: 6800000 },
+    { quarter: 'Q3 2025', value: 7100000 },
+    { quarter: 'Q4 2025', value: 7500000 },
+  ];
+
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Reportes y Analítica</h1>
-        <p className="text-gray-500 mt-1">Inteligencia de negocios y métricas</p>
+        <h1 className="text-3xl font-bold text-gray-900">
+          {isMedico ? 'Mis Estadísticas' : 'Reportes y Analítica'}
+        </h1>
+        <p className="text-gray-500 mt-1">
+          {isMedico ? 'Rendimiento y métricas de tu consultorio' : 'Inteligencia de negocios y métricas clínicas'}
+        </p>
       </div>
 
       {/* Filters */}
@@ -53,11 +81,11 @@ export default function Reports() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="medical">Médico</SelectItem>
+                  <SelectItem value="medical">Desempeño Clínico</SelectItem>
                   <SelectItem value="financial">Financiero</SelectItem>
-                  <SelectItem value="commercial">Comercial</SelectItem>
-                  <SelectItem value="hr">RRHH</SelectItem>
-                  <SelectItem value="operational">Operativo</SelectItem>
+                  {!isMedico && <SelectItem value="commercial">Comercial</SelectItem>}
+                  {!isMedico && <SelectItem value="hr">RRHH</SelectItem>}
+                  {!isMedico && <SelectItem value="operational">Operativo</SelectItem>}
                 </SelectContent>
               </Select>
             </div>
@@ -96,13 +124,13 @@ export default function Reports() {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Ingresos</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">Ingresos del Mes</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold text-green-600">$2.4M</p>
+            <p className="text-3xl font-bold text-green-600">{isMedico ? '$58,000' : '$2.4M'}</p>
             <div className="flex items-center gap-1 text-green-600 mt-1">
               <TrendingUp className="w-4 h-4" />
-              <p className="text-sm">+14% vs $2.1M</p>
+              <p className="text-sm">{isMedico ? '+11% vs $52,000' : '+14% vs $2.1M'}</p>
             </div>
           </CardContent>
         </Card>
@@ -174,7 +202,7 @@ export default function Reports() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Distribución por Especialidad</CardTitle>
+            <CardTitle>{isMedico ? 'Servicios Más Solicitados' : 'Distribución por Especialidad'}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -205,16 +233,11 @@ export default function Reports() {
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={[
-                { quarter: 'Q1 2025', value: 6200000 },
-                { quarter: 'Q2 2025', value: 6800000 },
-                { quarter: 'Q3 2025', value: 7100000 },
-                { quarter: 'Q4 2025', value: 7500000 },
-              ]}>
+              <BarChart data={quarterlyData}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="quarter" />
                 <YAxis />
-                <Tooltip formatter={(value: number) => `$${(value / 1000000).toFixed(1)}M`} />
+                <Tooltip formatter={(value: number) => isMedico ? `$${value.toLocaleString()}` : `$${(value / 1000000).toFixed(1)}M`} />
                 <Bar dataKey="value" fill="#8b5cf6" name="Ingresos" />
               </BarChart>
             </ResponsiveContainer>
@@ -230,13 +253,13 @@ export default function Reports() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { name: 'Ocupación Mensual', description: 'Análisis de ocupación por día' },
-              { name: 'Ingresos por Especialidad', description: 'Desglose de ingresos médicos' },
-              { name: 'Desempeño de Médicos', description: 'Evaluación de productividad' },
-              { name: 'Morosidad de Inquilinos', description: 'Estado de pagos de rentas' },
-              { name: 'Satisfacción de Pacientes', description: 'Encuestas y reseñas' },
-              { name: 'Análisis de No-Shows', description: 'Tendencias de cancelaciones' },
-            ].map((report, idx) => (
+              { name: 'Ocupación Mensual', description: 'Análisis de ocupación por día', show: true },
+              { name: 'Desempeño Clínico', description: 'Evaluación de productividad', show: true },
+              { name: 'Ingresos Históricos', description: 'Desglose financiero', show: true },
+              { name: 'Satisfacción de Pacientes', description: 'Encuestas y reseñas', show: true },
+              { name: 'Análisis de No-Shows', description: 'Tendencias de cancelaciones', show: true },
+              { name: 'Morosidad de Inquilinos', description: 'Estado de pagos de rentas', show: !isMedico },
+            ].filter(r => r.show).map((report, idx) => (
               <div key={idx} className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
                 <h4 className="font-medium mb-1">{report.name}</h4>
                 <p className="text-sm text-gray-600 mb-3">{report.description}</p>

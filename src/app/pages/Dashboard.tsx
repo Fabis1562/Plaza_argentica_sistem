@@ -15,6 +15,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { useNavigate } from 'react-router';
 
 const mockChartData = [
   { day: 'Lun', value: 12 },
@@ -28,6 +29,7 @@ const mockChartData = [
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   if (!user) return null;
 
@@ -44,65 +46,95 @@ export default function Dashboard() {
       </div>
 
       {/* Role-based Dashboard Views */}
-      {user.role === 'paciente' && <PatientDashboard />}
-      {user.role === 'medico' && <DoctorDashboard />}
-      {user.role === 'recepcionista' && <ReceptionistDashboard />}
-      {user.role === 'admin' && <AdminDashboard />}
+      {user.role === 'paciente' && <PatientDashboard navigate={navigate} />}
+      {user.role === 'medico' && <DoctorDashboard navigate={navigate} />}
+      {user.role === 'recepcionista' && <ReceptionistDashboard navigate={navigate} />}
+      {user.role === 'admin' && <AdminDashboard navigate={navigate} />}
     </div>
   );
 }
 
-function PatientDashboard() {
+function PatientDashboard({ navigate }: { navigate: any }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
+      {/* Acciones Principales (Moved from Floating to prominent top section) */}
+      <section>
+        <h2 className="text-xl font-bold text-gray-800 mb-4 px-1">¿Qué necesitas hacer hoy?</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Button 
+            className="h-20 sm:h-24 text-lg rounded-2xl shadow-md hover:shadow-lg transition-all" 
+            onClick={() => navigate('/appointments')}
+          >
+            <Calendar className="w-8 h-8 mr-3" />
+            Agendar Nueva Cita
+          </Button>
+          <Button 
+            variant="outline" 
+            className="h-20 sm:h-24 text-lg rounded-2xl shadow-sm hover:shadow-md transition-all border-blue-200 hover:bg-blue-50 hover:text-blue-700" 
+            onClick={() => navigate('/prescriptions')}
+          >
+            <FileText className="w-8 h-8 mr-3 text-blue-600" />
+            Ver mis Recetas Médicas
+          </Button>
+          <Button 
+            variant="outline" 
+            className="h-20 sm:h-24 text-lg rounded-2xl shadow-sm hover:shadow-md transition-all border-blue-200 hover:bg-blue-50 hover:text-blue-700" 
+            onClick={() => navigate('/communication')}
+          >
+            <MessageSquare className="w-8 h-8 mr-3 text-blue-600" />
+            Enviar Mensaje al Doctor
+          </Button>
+        </div>
+      </section>
+
       {/* Quick Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Próxima Cita</CardTitle>
+        <Card className="border-2 border-transparent hover:border-blue-100 transition-colors">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base sm:text-lg font-semibold text-gray-700">Mi Próxima Cita</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                <Calendar className="w-6 h-6 text-blue-600" />
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                <Calendar className="w-7 h-7 text-blue-600" />
               </div>
               <div>
-                <p className="font-semibold">Dr. Carlos Martínez</p>
-                <p className="text-sm text-gray-600">20 Mar 2026, 10:00 AM</p>
+                <p className="text-lg font-bold text-gray-900">Dr. Carlos Martínez</p>
+                <p className="text-base text-blue-700 font-medium">20 Mar 2026, 10:00 AM</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Última Consulta</CardTitle>
+        <Card className="border-2 border-transparent hover:border-green-100 transition-colors">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base sm:text-lg font-semibold text-gray-700">Última Consulta</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                <FileText className="w-6 h-6 text-green-600" />
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                <FileText className="w-7 h-7 text-green-600" />
               </div>
               <div>
-                <p className="font-semibold">Consulta General</p>
-                <p className="text-sm text-gray-600">15 Mar 2026</p>
+                <p className="text-lg font-bold text-gray-900">Consulta General</p>
+                <p className="text-base text-gray-600">15 Mar 2026</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Pagos Pendientes</CardTitle>
+        <Card className="border-2 border-transparent hover:border-orange-100 transition-colors">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base sm:text-lg font-semibold text-gray-700">Pagos Pendientes</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
-                <DollarSign className="w-6 h-6 text-orange-600" />
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
+                <DollarSign className="w-7 h-7 text-orange-600" />
               </div>
               <div>
-                <p className="font-semibold text-2xl">$850</p>
-                <p className="text-sm text-gray-600">1 factura</p>
+                <p className="font-bold text-3xl text-gray-900">$850</p>
+                <p className="text-base text-orange-700 font-medium">1 factura por pagar</p>
               </div>
             </div>
           </CardContent>
@@ -112,26 +144,26 @@ function PatientDashboard() {
       {/* Recent Appointments */}
       <Card>
         <CardHeader>
-          <CardTitle>Historial de Citas</CardTitle>
+          <CardTitle className="text-xl">Historial de Citas Pasadas</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-3">
+          <div className="space-y-4">
             {[
               { date: '15 Mar 2026', doctor: 'Dr. Carlos Martínez', type: 'Consulta General', status: 'completed' },
               { date: '10 Mar 2026', doctor: 'Dra. Ana López', type: 'Cardiología', status: 'completed' },
               { date: '5 Mar 2026', doctor: 'Dr. Carlos Martínez', type: 'Seguimiento', status: 'completed' },
             ].map((apt, idx) => (
-              <div key={idx} className="flex items-center justify-between py-3 border-b last:border-0">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                    <Calendar className="w-5 h-5 text-gray-600" />
+              <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-blue-50 transition-colors cursor-default">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0">
+                    <Calendar className="w-6 h-6 text-gray-500" />
                   </div>
                   <div>
-                    <p className="font-medium">{apt.doctor}</p>
-                    <p className="text-sm text-gray-600">{apt.type} - {apt.date}</p>
+                    <p className="text-lg font-bold text-gray-900">{apt.doctor}</p>
+                    <p className="text-base text-gray-700">{apt.type} - <span className="font-medium text-gray-900">{apt.date}</span></p>
                   </div>
                 </div>
-                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                <Badge variant="outline" className="bg-green-100 text-green-800 border-green-300 px-3 py-1 text-sm font-semibold">
                   Completada
                 </Badge>
               </div>
@@ -139,27 +171,11 @@ function PatientDashboard() {
           </div>
         </CardContent>
       </Card>
-
-      {/* Floating Action Buttons */}
-      <div className="fixed bottom-6 right-6 flex flex-col gap-3">
-        <Button className="rounded-full shadow-lg h-14 px-6">
-          <Calendar className="w-5 h-5 mr-2" />
-          Nueva Cita
-        </Button>
-        <Button variant="outline" className="rounded-full shadow-lg h-12 px-5">
-          <FileText className="w-4 h-4 mr-2" />
-          Ver Recetas
-        </Button>
-        <Button variant="outline" className="rounded-full shadow-lg h-12 px-5">
-          <MessageSquare className="w-4 h-4 mr-2" />
-          Mensajes
-        </Button>
-      </div>
     </div>
   );
 }
 
-function DoctorDashboard() {
+function DoctorDashboard({ navigate }: { navigate: any }) {
   return (
     <div className="space-y-6">
       {/* KPIs */}
@@ -240,7 +256,7 @@ function DoctorDashboard() {
                    apt.status === 'waiting' ? 'En espera' : 'Confirmada'}
                 </Badge>
                 {apt.status === 'waiting' && (
-                  <Button size="sm">Iniciar Consulta</Button>
+                  <Button size="sm" onClick={() => navigate('/consultation/1')}>Iniciar Consulta</Button>
                 )}
               </div>
             ))}
@@ -276,7 +292,7 @@ function DoctorDashboard() {
   );
 }
 
-function ReceptionistDashboard() {
+function ReceptionistDashboard({ navigate }: { navigate: any }) {
   return (
     <div className="space-y-6">
       {/* Summary Cards */}
@@ -393,7 +409,7 @@ function ReceptionistDashboard() {
                 </div>
                 <div className="text-right">
                   <p className="font-semibold text-lg">${payment.amount}</p>
-                  <Button size="sm" className="mt-1">Procesar</Button>
+                  <Button size="sm" className="mt-1" onClick={() => navigate('/financial')}>Procesar</Button>
                 </div>
               </div>
             ))}
@@ -404,14 +420,14 @@ function ReceptionistDashboard() {
   );
 }
 
-function AdminDashboard() {
+function AdminDashboard({ navigate }: { navigate: any }) {
   return (
     <div className="space-y-6">
       {/* Global KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Ocupación</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">Ocupación de Locales</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-3xl font-bold text-blue-600">85%</p>
@@ -424,39 +440,39 @@ function AdminDashboard() {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Ingresos Mes</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">Leads WhatsApp (Locales)</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold text-green-600">$2.4M</p>
+            <p className="text-3xl font-bold text-green-600">42</p>
             <div className="flex items-center gap-1 text-green-600 mt-1">
               <TrendingUp className="w-4 h-4" />
-              <p className="text-sm">+14% vs mes anterior</p>
+              <p className="text-sm">+12 esta semana</p>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">No-shows</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">Actividad Médica Global</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold text-orange-600">22%</p>
-            <div className="flex items-center gap-1 text-green-600 mt-1">
-              <TrendingUp className="w-4 h-4 rotate-180" />
-              <p className="text-sm">-3% vs mes anterior</p>
+            <p className="text-3xl font-bold text-purple-600">128</p>
+            <div className="flex items-center gap-1 text-gray-600 mt-1">
+              <FileText className="w-4 h-4" />
+              <p className="text-sm">Consultas completadas hoy</p>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">Satisfacción</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">Recetas Emitidas</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold text-purple-600">4.5/5</p>
+            <p className="text-3xl font-bold text-orange-600">315</p>
             <div className="flex items-center gap-1 text-green-600 mt-1">
               <TrendingUp className="w-4 h-4" />
-              <p className="text-sm">+0.2 vs mes anterior</p>
+              <p className="text-sm">+18% vs semana pasada</p>
             </div>
           </CardContent>
         </Card>
@@ -508,9 +524,9 @@ function AdminDashboard() {
           <CardContent>
             <div className="space-y-3">
               {[
-                { tenant: 'Local 203 - Laboratorio Clínico', days: 45, amount: 15000 },
-                { tenant: 'Local 105 - Consultorio Dental', days: 30, amount: 12000 },
-                { tenant: 'Local 301 - Fisioterapia', days: 15, amount: 10000 },
+                { tenant: 'Consultorio 102 - Torre A', days: 15, amount: 12500 },
+                { tenant: 'Consultorio 305 - Torre B', days: 5, amount: 15800 },
+                { tenant: 'Local 203 - Laboratorio Clínico', days: 45, amount: 25000 },
               ].map((alert, idx) => (
                 <div key={idx} className="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200">
                   <div>
@@ -530,19 +546,19 @@ function AdminDashboard() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3">
-              <Button variant="outline" className="h-20 flex flex-col gap-2">
+              <Button variant="outline" className="h-20 flex flex-col gap-2" onClick={() => navigate('/tenants')}>
                 <Users className="w-6 h-6" />
                 <span className="text-sm">Inquilinos</span>
               </Button>
-              <Button variant="outline" className="h-20 flex flex-col gap-2">
+              <Button variant="outline" className="h-20 flex flex-col gap-2" onClick={() => navigate('/financial')}>
                 <DollarSign className="w-6 h-6" />
                 <span className="text-sm">Finanzas</span>
               </Button>
-              <Button variant="outline" className="h-20 flex flex-col gap-2">
+              <Button variant="outline" className="h-20 flex flex-col gap-2" onClick={() => navigate('/reports')}>
                 <Activity className="w-6 h-6" />
                 <span className="text-sm">Reportes</span>
               </Button>
-              <Button variant="outline" className="h-20 flex flex-col gap-2">
+              <Button variant="outline" className="h-20 flex flex-col gap-2" onClick={() => navigate('/hr')}>
                 <UserCheck className="w-6 h-6" />
                 <span className="text-sm">RRHH</span>
               </Button>
